@@ -1,0 +1,943 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gurung Bazaar - Online Grocery Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+        }
+        header {
+            background-color: #0d6294;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            margin-left: 20px;
+        }
+        .logo img {
+            height: 40px;
+            margin-right: 10px;
+        }
+        .logo span {
+            font-size: 20px;
+            font-weight: bold;
+            color: #f5f0f0;
+        }
+        .search-bar {
+            flex-grow: 1;
+            max-width: 400px;
+            margin: 0 20px;
+        }
+        .search-bar input {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            outline: none;
+        }
+        .search-bar button {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #666;
+        }
+        .user-actions {
+            display: flex;
+            align-items: center;
+        }
+        .user-actions a {
+            margin-left: 20px;
+            text-decoration: none;
+            color: #0d6294;
+            display: flex;
+            align-items: center;
+        }
+        .user-actions .cart-icon {
+            position: relative;
+            color: #f7f4f4;
+
+        }
+        .user-actions .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: #0d6294;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+        .category-nav {
+            padding: 6px 6px;
+        }
+        .nav-container {
+            display: flex;
+            gap: 15px;
+        }
+        .nav-item {
+            white-space: nowrap;
+            padding: 2px 2px;
+            border-radius: 20px;
+            text-decoration: none;
+            color: #fffdfd; /* Pure black */
+            font-size: 17px;
+            font-weight: 600; /* Added bold font weight for thickness */
+        }
+        .hero-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80%;
+            height: 70%;
+            max-width: 800px;
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            color: white;
+        }
+        .hero-section {
+            width: calc(100vw - 2px);
+            position: relative;
+            left: 50%;
+            margin: -40px 0 0 0; /* Negative top margin moves it upward */
+            right: 50%;
+            margin-left: calc(-50vw + 1px);
+            margin-right: calc(-50vw + 1px);
+            margin-bottom: 4px;
+            border-radius: 0px;
+            overflow: hidden;
+            height: 100px !important; /* Force the height with !important */
+        }
+        
+        /* Also target the image directly to ensure it respects the container height */
+        .hero-section img {
+            width: 100%;
+            height: 100%;
+
+        }
+        .weekly-discounts .container{
+            width: calc(100vw - 300px); /* Full width minus 70px total margin (35px each side) */
+            position: relative;
+            left: 50%;
+            right: 50%;
+            margin-left: calc(-50vw + 150px); /* Center with 35px offset */
+            margin-right: calc(-50vw + 150px); /* Center with 35px offset */
+            margin-bottom: 10px;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        .new-arrivals .container{
+            width: calc(100vw - 300px); /* Full width minus 70px total margin (35px each side) */
+            position: relative;
+            left: 50%;
+            right: 50%;
+            margin-left: calc(-50vw + 150px); /* Center with 35px offset */
+            margin-right: calc(-50vw + 150px); /* Center with 35px offset */
+            margin-bottom: 10px;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        .category-sections {
+            width: calc(100vw - 300px); /* Full width minus 70px total margin (35px each side) */
+            position: relative;
+            left: 50%;
+            right: 50%;
+            margin-left: calc(-50vw + 150px); /* Center with 35px offset */
+            margin-right: calc(-50vw + 150px); /* Center with 35px offset */
+            margin-bottom: 10px;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        
+        
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 12px; /* Match container padding */
+        }
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+        .btn-view-more {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: #0d6294;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        .btn-view-more:hover {
+            background-color: #e05d00;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 10px;
+        }
+        .section-title {
+            font-size: 24px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .see-all {
+            font-size: 14px;
+            color: #4caf50;
+            text-decoration: none;
+        }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr); /* Changed from auto-fill to 4 columns */
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .product-card {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+            position: relative;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-image {
+            height: 180px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .product-actions {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            display: flex;
+            gap: 5px;
+        }
+        .product-actions button {
+            background-color: rgba(255, 255, 255, 0.8);
+            border: none;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        .product-info {
+            padding: 15px;
+        }
+
+        .product-name {
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 16px;
+            color: #141414;
+        }
+
+        .product-price-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 5px;
+        }
+
+        .original-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 14px;
+        }
+
+        .current-price {
+            font-weight: bold;
+            color: #333;
+            font-size: 18px;
+        }
+
+        .discount-percent {
+            background-color: #4cf97d;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .product-unit {
+            width: 100%;
+            font-size: 15px;
+            color: #595959;
+            margin-top: 2px;
+        }
+
+
+        .product-card:hover .add-to-cart-btn {
+            opacity: 1;
+        }
+
+        /* Product badges */
+        .product-badges {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            z-index: 2;
+        }
+
+        .discount-badge {
+            background: #21d058;
+            color: #fff;
+            font-size: 13px;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-weight: bold;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+        }
+        /* For the "MADE IN SMALL BATCHES" text */
+        .batch-text {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            background-color: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 10px;
+            z-index: 2;
+        }
+        .product-price {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+        .modal-content {
+            background-color: #fefefe;
+            margin: 10% auto;
+            padding: 20px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 500px;
+        }
+        .close-modal {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .btn-primary {
+            background-color: #4caf50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .cart-sidebar {
+            position: fixed;
+            right: -350px;
+            top: 0;
+            width: 350px;
+            height: 100vh;
+            background-color: white;
+            box-shadow: -2px 0 5px rgba(0,0,0,0.1);
+            z-index: 1001;
+            transition: right 0.3s ease;
+            overflow-y: auto;
+        }
+        .cart-sidebar.active {
+            right: 0;
+        }
+        .cart-header {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .cart-items {
+            padding: 20px;
+        }
+        .cart-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        .cart-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        .cart-item-img {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-right: 15px;
+        }
+        .cart-item-details {
+            flex-grow: 1;
+        }
+        .cart-item-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .cart-item-price {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 5px;
+        }
+        .savings {
+            color: #4caf50;
+            font-size: 14px;
+        }
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .quantity-btn {
+            background-color: #f0f0f0;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .quantity-input {
+            width: 50px;
+            text-align: center;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 5px;
+        }
+        .remove-item {
+            color: #f44336;
+            cursor: pointer;
+        }
+        .cart-footer {
+            padding: 20px;
+            border-top: 1px solid #eee;
+        }
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+        .checkout-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #4caf50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1000;
+            display: none;
+        }
+        .cart-overlay.active {
+            display: block;
+        }
+        .admin-panel {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .admin-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        .error-message {
+            color: #f44336;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <!--<img src="img/Gurung Bazaar logo.jpeg" alt="Gurung Bazaar Logo">-->
+                <span> Gurung Bazaar</span>
+            </div>
+            <nav class="category-nav">
+                <div class="nav-container" id="categoryNav">
+                    <!-- Home button will be added here by JavaScript -->
+                    <!-- Categories will be loaded here -->
+                </div>
+                <div class="subcategory-nav" id="subcategoryNav" style="display: none;">
+                    <div class="subcategory-container" id="subcategoryNav">
+                        <!-- Subcategories will be loaded here -->
+                    </div>
+                </div>
+            </nav>
+
+            <div class="user-actions">
+                <a href="#" class="login-btn" id="loginBtn">Sign in</a>
+                <a href="#" class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </a>
+                <a href="#" class="logout-btn" id="logoutBtn" style="display: none;">Logout</a>
+            </div>
+            
+        </div>
+            <div class="admin-nav" id="adminNav" style="display: none;">
+                <button id="manageCategoriesBtn">Manage Categories</button>
+                <button id="manageProductsBtn">Manage Products</button>
+            </div>
+        </nav>
+    </header>
+    <!-- Discount Banner -->
+    <div class="discount-banner">
+        <div class="discount-container">
+            <span class="discount-text">🔥 WEEKLY SPECIAL 20% OFF ALL SPICES  -  USE CODE SPICE20 🔥</span>
+        </div>
+    </div>
+    <main>
+    <div class="homepage-content" id="homepageContent">
+
+        <!-- Hero Section (will be shown only on All page) -->
+        <!-- Hero Section -->
+        <div class="hero-section" id="heroSection">
+            <img src="E:\GurungBuzaar\gurung1.jpg" alt="Gurung Bazaar - Authentic Nepali Groceries" class="hero-image">
+            <div class="hero-overlay">
+                <div class="hero-content">
+                    <h1>Gurung Bazaar</h1>
+                    <p>Authentic Nepali Groceries Delivered<br>
+                    Shop the best quality rice, lentils, spices, and more with free delivery on orders over $50</p>
+                    <a href="#products" class="btn-view-more">Shop Now</a>
+                </div>
+            </div>
+        </div>
+        <!-- Add this after the hero section in your homepage content -->
+        <section class="weekly-discounts">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Weekly Discounts</h2>
+                    <a href="#discounts" class="view-all">View All</a>
+                </div>
+                <div class="discounts-grid" id="discountsGrid">
+                    <!-- Discounted products will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <section class="new-arrivals">
+            <div class="container">
+                <div class="section-header">
+                    <h2>New Arrivals</h2>
+                </div>
+                <div class="new-arrivals-container">
+                    <button class="scroll-btn left" id="scrollLeft">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <div class="new-arrivals-grid" id="newArrivalsGrid">
+                        <!-- New arrival products will be loaded here -->
+                    </div>
+                    <button class="scroll-btn right" id="scrollRight">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+        <!-- Place this AFTER the hero-section, not inside it -->
+         <!-- Two Images Section -->
+        <section class="two-images-section">
+            <div class="container">
+                <div class="images-container">
+                    <div class="image-item">
+                        <img src="E:\GurungBuzaar\g1.jpeg" alt="Indian Groceries">
+                    </div>
+                    <div class="image-item">
+                        <img src="E:\GurungBuzaar\g2.jpeg" alt="Organic Products">
+                    </div>
+                </div>
+            </div>
+        </section>
+            <div class="category-sections" id="categorySections">
+                <!-- Category sections will be loaded here -->
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="category-layout">
+                <!-- Sidebar for categories and subcategories -->
+                <div class="category-sidebar">
+                    <div class="category-header">
+                    </div>
+                    <ul class="category-list" id="categoryList">
+                        <!-- Categories will be loaded here by JavaScript -->
+                    </ul>
+                </div>
+
+                <!-- Main content area for products -->
+                <div class="products-content">
+                    <div class="breadcrumb" id="breadcrumb">
+                        <!-- Breadcrumb will be populated here -->
+                    </div>
+                    
+                    <div class="product-list-header">
+                        <h1 id="categoryTitle"></h1>
+                        <!-- You can add sorting options here if needed -->
+                    </div>
+                    
+                    <div class="products-grid" id="productsGrid">
+                        <!-- Products will be loaded here by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Login</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" required>
+                </div>
+                <button type="submit" class="btn-primary">Login</button>
+                <div id="loginError" class="error-message"></div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="close-cart"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items">
+            <!-- Cart items will be loaded here -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span class="total-amount">$0.00</span>
+            </div>
+            <button class="checkout-btn">Proceed to Checkout</button>
+        </div>
+    </div>
+    <!-- Admin Panels -->
+    <div class="admin-panel" id="categoriesPanel" style="display: none;">
+        <div class="admin-header">
+            <h3>Manage Categories</h3>
+            <button id="addCategoryBtn" class="btn-primary">Add Category</button>
+        </div>
+        <div id="categoriesList" class="admin-list"></div>
+    </div>
+    <div class="admin-panel" id="productsPanel" style="display: none;">
+        <div class="admin-header">
+            <h3>Manage Products</h3>
+            <button id="addProductBtn" class="btn-primary">Add Product</button>
+        </div>
+        <div id="productsList" class="admin-list"></div>
+    </div>
+    
+    <!-- Category Form Modal -->
+    <div class="modal" id="categoryModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 id="categoryModalTitle">Add Category</h2>
+            <form id="categoryForm">
+                <input type="hidden" id="categoryId">
+                <div class="form-group">
+                    <label for="categoryName">Category Name</label>
+                    <input type="text" id="categoryName" required>
+                </div>
+                <div class="form-group">
+                    <label for="categorySlug">Slug (URL)</label>
+                    <input type="text" id="categorySlug" required>
+                </div>
+                <button type="submit" class="btn-primary">Save</button>
+            </form>
+        </div>
+    </div>
+    <!-- Add this HTML for the subcategory display page -->
+    <div class="subcategories-display-page" id="subcategoriesDisplayPage">
+        <div class="container">
+            <div class="breadcrumb" id="subcategoriesBreadcrumb">
+                <!-- Breadcrumb will be populated here -->
+            </div>
+            
+            <div class="product-list-header">
+                <h1 id="subcategoriesTitle"></h1>
+            </div>
+            
+            <div class="subcategories-grid" id="subcategoriesGrid">
+                <!-- Subcategories will be loaded here -->
+            </div>
+        </div>
+    </div>
+    
+    
+    <!-- Product Form Modal -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 id="productModalTitle">Add Product</h2>
+            <form id="productForm">
+                <input type="hidden" id="productId">
+                <div class="form-group">
+                    <label for="productName">Product Name</label>
+                    <input type="text" id="productName" required>
+                </div>
+                <div class="form-group">
+                    <label for="productCategory">Category</label>
+                    <select id="productCategory" required>
+                        <option value="">Select Category</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="productPrice">Price ($)</label>
+                        <input type="number" id="productPrice" step="0.01" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="productOriginalPrice">Original Price ($)</label>
+                        <input type="number" id="productOriginalPrice" step="0.01" min="0">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="productUnit">Unit</label>
+                    <input type="text" id="productUnit" placeholder="e.g., kg, 500g, liter" required>
+                </div>
+                <div class="form-group">
+                    <label for="productStock">Stock Quantity</label>
+                    <input type="number" id="productStock" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label for="productImage">Product Image</label>
+                    <input type="file" id="productImage" accept="image/*">
+                    <div id="imagePreview"></div>
+                </div>
+                <button type="submit" class="btn-primary">Save</button>
+            </form>
+        </div>
+    </div>
+    <!-- Replace your current footer section with this -->
+    <footer class="site-footer">
+        <!-- Newsletter Section at Top -->
+        <!-- Newsletter Section -->
+        <div class="newsletter-top-section">
+            <div class="newsletter-container">
+                <h3>Subscribe to Newsletter for Coupons and Updates</h3>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Your email address" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Main Footer Content Below -->
+        <div class="footer-container">
+            <!-- About Section -->
+            <div class="footer-section">
+                <h3 class="footer-title">Gurung Bazaar</h3>
+                <p class="footer-text">Your premier destination for authentic Nepali groceries, spices, and specialty items in St. Louis.</p>
+                <div class="footer-contact">
+                    <p><i class="fas fa-map-marker-alt"></i> 3801 S Grand Blvd, St. Louis, MO 63118</p>
+                    <p><i class="fas fa-phone"></i> (314) 664-2884</p>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-section">
+                <h3 class="footer-title">Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Shop</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">Delivery Info</a></li>
+                </ul>
+            </div>
+
+            <!-- Categories -->
+            <div class="footer-section">
+                <h3 class="footer-title">Popular Categories</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Nepali Spices</a></li>
+                    <li><a href="#">Rice & Lentils</a></li>
+                    <li><a href="#">Fresh Produce</a></li>
+                    <li><a href="#">Frozen Foods</a></li>
+                    <li><a href="#">Snacks & Sweets</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Bottom Footer -->
+        <div class="footer-bottom">
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+            <div class="legal-links">
+                <a href="#">Terms Of Service</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Return Policy</a>
+            </div>
+            <div class="copyright">
+                &copy; 2020 - 2025 Gurung Bazaar. All rights reserved.
+            </div>
+        </div>
+    </footer>
+    <!-- Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <!-- Firebase Database -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+    <script src="main.js"></script>
+    <script src="products.js"></script>
+    <script src="cart.js"></script>
+    <script src="admin.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const checkoutBtn = document.querySelector('.checkout-btn');
+            
+            if (checkoutBtn) {
+                checkoutBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Close cart sidebar
+                    const cartSidebar = document.getElementById('cartSidebar');
+                    const cartOverlay = document.querySelector('.cart-overlay');
+                    
+                    if (cartSidebar) cartSidebar.classList.remove('active');
+                    if (cartOverlay) cartOverlay.classList.remove('active');
+                    document.body.style.overflow = '';
+                    
+                    // Redirect to checkout page
+                    window.location.href = 'checkout.html';
+                });
+            }
+        });
+    </script>
+    <script>
+
+        // Your web app's Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyBX3-3otVICpHiX8MBBzYksA5feVk2Vz2M",
+            authDomain: "gurungbazaar-84ade.firebaseapp.com",
+            projectId: "gurungbazaar-84ade",
+            storageBucket: "gurungbazaar-84ade.appspot.com",
+            messagingSenderId: "867904536471",
+            appId: "1:867904536471:web:b7f83d8e10995b80358ed2",
+            measurementId: "G-XYECY5GG4B",
+            databaseURL: "https://gurungbazaar-84ade-default-rtdb.firebaseio.com/"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const database = firebase.database();
+        </script>
+</body>
+</html>
